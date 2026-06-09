@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PackHostel — The Ultimate Hostel Packing Checklist</title>
+  <meta name="description" content="A simple, professional, and interactive hostel packing list with categories, progress tracking, and search. Pack everything you need for hostel life!">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-wrapper">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="logo-icon">
+          <i data-lucide="home"></i>
+        </div>
+        <div>
+          <h1>PackHostel</h1>
+          <p class="tagline">Smart Hostel Packing Companion</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="app-main">
+      
+      <!-- Left Sidebar: Progress and Controls -->
+      <section class="app-sidebar">
+        
+        <!-- Progress Card -->
+        <div class="card progress-card">
+          <div class="card-header-simple">
+            <h2>Packing Progress</h2>
+            <span class="badge" id="progress-percentage">0%</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="stats-total">0</span>
+              <span class="stat-label">Total Items</span>
+            </div>
+            <div class="stat-item highlight-packed">
+              <span class="stat-value" id="stats-packed">0</span>
+              <span class="stat-label">Packed</span>
+            </div>
+            <div class="stat-item highlight-remaining">
+              <span class="stat-value" id="stats-remaining">0</span>
+              <span class="stat-label">Remaining</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Item Card -->
+        <div class="card add-item-card">
+          <h2>Add Packing Item</h2>
+          <form id="add-item-form">
+            <div class="form-group">
+              <label for="item-name">Item Name</label>
+              <div class="input-wrapper">
+                <i data-lucide="plus-circle" class="input-icon"></i>
+                <input type="text" id="item-name" placeholder="e.g. Textbook, Bedsheet, Laptop charger" required autocomplete="off">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="item-category">Category</label>
+              <div class="select-wrapper">
+                <i data-lucide="tag" class="input-icon"></i>
+                <select id="item-category">
+                  <option value="study">Books & Study Material</option>
+                  <option value="bedding">Bedding & Linens</option>
+                  <option value="electronics">Electronics</option>
+                  <option value="clothing">Clothing & Footwear</option>
+                  <option value="toiletries">Toiletries & Personal Care</option>
+                  <option value="documents">Documents & Essentials</option>
+                  <option value="room">Room Essentials</option>
+                  <option value="other">Other Items</option>
+                </select>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">
+              <i data-lucide="plus"></i>
+              Add to Checklist
+            </button>
+          </form>
+        </div>
+
+        <!-- Global Actions Card -->
+        <div class="card actions-card">
+          <h2>Quick Actions</h2>
+          <div class="action-buttons">
+            <button id="btn-reset" class="btn btn-secondary btn-block">
+              <i data-lucide="refresh-cw"></i>
+              Reset to Defaults
+            </button>
+            <button id="btn-clear-packed" class="btn btn-danger-outline btn-block">
+              <i data-lucide="check-square"></i>
+              Clear Packed Items
+            </button>
+            <button id="btn-clear-all" class="btn btn-danger btn-block">
+              <i data-lucide="trash-2"></i>
+              Clear Entire List
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Panel: Packing Checklist -->
+      <section class="checklist-section">
+        
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+          <!-- Search Bar -->
+          <div class="search-wrapper">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search items in your checklist...">
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="category-filters" id="category-filters-container">
+          <!-- Dynamically populated, plus an "All" chip -->
+          <button class="filter-chip active" data-category="all">
+            <span class="chip-dot"></span>
+            All Items
+          </button>
+          <button class="filter-chip" data-category="study">
+            <span class="chip-dot study"></span>
+            Books & Study
+          </button>
+          <button class="filter-chip" data-category="bedding">
+            <span class="chip-dot bedding"></span>
+            Bedding
+          </button>
+          <button class="filter-chip" data-category="electronics">
+            <span class="chip-dot electronics"></span>
+            Electronics
+          </button>
+          <button class="filter-chip" data-category="clothing">
+            <span class="chip-dot clothing"></span>
+            Clothing
+          </button>
+          <button class="filter-chip" data-category="toiletries">
+            <span class="chip-dot toiletries"></span>
+            Toiletries
+          </button>
+          <button class="filter-chip" data-category="documents">
+            <span class="chip-dot documents"></span>
+            Documents
+          </button>
+          <button class="filter-chip" data-category="room">
+            <span class="chip-dot room"></span>
+            Room Essentials
+          </button>
+          <button class="filter-chip" data-category="other">
+            <span class="chip-dot other"></span>
+            Others
+          </button>
+        </div>
+
+        <!-- Packing List Container -->
+        <div class="checklist-card card">
+          <div class="checklist-header">
+            <h2 id="checklist-title">My Packing List</h2>
+            <div class="checklist-actions-menu">
+              <span id="filtered-count" class="badge">0 items</span>
+            </div>
+          </div>
+
+          <div class="checklist-container">
+            <div id="packing-list" class="checklist-items">
+              <!-- Dynamically populated via app.js -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state hidden">
+              <div class="empty-icon-wrapper">
+                <i data-lucide="clipboard-list" class="empty-icon"></i>
+              </div>
+              <h3>Your checklist is empty!</h3>
+              <p>Add some items manually above, or click below to populate the list with recommended hostel essentials.</p>
+              <button id="btn-load-defaults" class="btn btn-primary">
+                <i data-lucide="sparkles"></i>
+                Load Recommended Items
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 PackHostel. Built with care for students. Your checklist is saved automatically in your browser.</p>
+    </footer>
+
+  </div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
